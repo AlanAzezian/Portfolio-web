@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,6 +12,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import SpotlightCard from "@/components/SpotlightCard";
 import { localize, type Project } from "@/data/projects";
 
 interface ProjectCaseStudyProps {
@@ -24,6 +25,7 @@ export default function ProjectCaseStudy({
   nextProject,
 }: ProjectCaseStudyProps) {
   const { language, t } = useLanguage();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <main>
@@ -226,58 +228,82 @@ export default function ProjectCaseStudy({
       <section className="py-16 border-b border-light-outline dark:border-dark-outline">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {/* Challenge */}
-          <article className="h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-6 md:p-8 flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-2xl leading-8 font-semibold tracking-[-0.4px] text-light-on-surface dark:text-dark-on-surface">
-                {t.caseStudy.challengeTitle}
-              </h2>
-              <Flag
-                className="w-5 h-5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
-                aria-hidden="true"
-              />
-            </div>
-            <p className="text-[15px] leading-6 text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              {localize(project.challenge.summary, language)}
-            </p>
-            <ul className="flex flex-col gap-3 pt-2 text-sm leading-[21px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              {project.challenge.points[language].map((point, index) => (
-                <li key={index} className="flex items-start gap-2.5">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-electric-blue mt-2 shrink-0"
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, ease: [0.2, 0, 0, 1] }}
+            className="h-full"
+          >
+            <SpotlightCard className="h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline hover:border-electric-blue/40 transition-colors duration-200">
+              <article className="h-full p-6 md:p-8 flex flex-col gap-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-2xl leading-8 font-semibold tracking-[-0.4px] text-light-on-surface dark:text-dark-on-surface">
+                    {t.caseStudy.challengeTitle}
+                  </h2>
+                  <Flag
+                    className="w-5 h-5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
                     aria-hidden="true"
                   />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
+                </div>
+                <p className="text-[15px] leading-6 text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  {localize(project.challenge.summary, language)}
+                </p>
+                <ul className="flex flex-col gap-3 pt-2 text-sm leading-[21px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  {project.challenge.points[language].map((point, index) => (
+                    <li key={index} className="flex items-start gap-2.5">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-electric-blue mt-2 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </SpotlightCard>
+          </motion.div>
 
           {/* Solution */}
-          <article className="h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-6 md:p-8 flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-2xl leading-8 font-semibold tracking-[-0.4px] text-light-on-surface dark:text-dark-on-surface">
-                {t.caseStudy.solutionTitle}
-              </h2>
-              <CheckCircle2
-                className="w-5 h-5 text-electric-blue"
-                aria-hidden="true"
-              />
-            </div>
-            <p className="text-[15px] leading-6 text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              {localize(project.solution.summary, language)}
-            </p>
-            <ul className="flex flex-col gap-3 pt-2 text-sm leading-[21px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              {project.solution.points[language].map((point, index) => (
-                <li key={index} className="flex items-start gap-2.5">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-availability-green mt-2 shrink-0"
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.4,
+              delay: prefersReducedMotion ? 0 : 0.08,
+              ease: [0.2, 0, 0, 1],
+            }}
+            className="h-full"
+          >
+            <SpotlightCard className="h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline hover:border-electric-blue/40 transition-colors duration-200">
+              <article className="h-full p-6 md:p-8 flex flex-col gap-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-2xl leading-8 font-semibold tracking-[-0.4px] text-light-on-surface dark:text-dark-on-surface">
+                    {t.caseStudy.solutionTitle}
+                  </h2>
+                  <CheckCircle2
+                    className="w-5 h-5 text-electric-blue"
                     aria-hidden="true"
                   />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
+                </div>
+                <p className="text-[15px] leading-6 text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  {localize(project.solution.summary, language)}
+                </p>
+                <ul className="flex flex-col gap-3 pt-2 text-sm leading-[21px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  {project.solution.points[language].map((point, index) => (
+                    <li key={index} className="flex items-start gap-2.5">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-availability-green mt-2 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </SpotlightCard>
+          </motion.div>
         </div>
       </section>
 

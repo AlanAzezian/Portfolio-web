@@ -1,22 +1,29 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Download, Github, Linkedin } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Hero() {
   const { t } = useLanguage();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <section
       id="inicio"
-      className="relative pt-20 pb-20 md:pt-28 md:pb-24 border-b border-light-outline dark:border-dark-outline"
+      className="relative overflow-hidden pt-20 pb-20 md:pt-28 md:pb-24 border-b border-light-outline dark:border-dark-outline"
     >
+      {/* Subtle Radial-Masked Background Grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-hero-grid"
+      />
+
       {/* Subtle Electric Blue Radial Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-8 -translate-x-1/2 w-full max-w-3xl h-80 opacity-90 dark:opacity-100"
+        className="pointer-events-none absolute left-1/2 top-6 -translate-x-1/2 w-full max-w-3xl h-80 opacity-90 dark:opacity-100"
         style={{
           background:
             "radial-gradient(ellipse at center, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0.04) 45%, rgba(59, 130, 246, 0) 72%)",
@@ -24,15 +31,15 @@ export default function Hero() {
       />
 
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.2, 0, 0, 1] }}
+        transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
         className="relative max-w-6xl mx-auto px-6 flex flex-col items-start gap-6"
       >
         {/* Availability Pill Badge */}
         <span
           role="status"
-          className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline"
+          className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-light-surface-container/90 dark:bg-dark-surface-container/90 backdrop-blur-sm border border-light-outline dark:border-dark-outline"
         >
           <span
             className="w-2 h-2 rounded-full bg-availability-green animate-pulse shrink-0"
@@ -68,7 +75,6 @@ export default function Hero() {
             <ArrowDown className="w-4 h-4" aria-hidden="true" />
           </Link>
 
-          {/* TODO: Subir tu archivo PDF real a public/cv-alan-azezian.pdf */}
           <a
             href="/cv-alan-azezian.pdf"
             download="CV-Alan-Azezian.pdf"
@@ -84,7 +90,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.hero.githubAria}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-150"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-electric-blue/50 transition-colors duration-150"
             >
               <Github className="w-4 h-4" aria-hidden="true" />
             </a>
@@ -93,7 +99,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.hero.linkedinAria}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-150"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-electric-blue/50 transition-colors duration-150"
             >
               <Linkedin className="w-4 h-4" aria-hidden="true" />
             </a>

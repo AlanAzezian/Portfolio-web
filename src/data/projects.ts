@@ -202,10 +202,10 @@ export const projects: Project[] = [
     slug: "web-agustin",
     featured: false,
     year: "2026",
-    domainLabel: "agustinfabrizio.com",
-    liveUrl: undefined,
+    domainLabel: "agustin-fabrizio.vercel.app",
+    liveUrl: "https://agustin-fabrizio.vercel.app/",
     githubUrl: "https://github.com/AlanAzezian/web-portfolio-agustin",
-    coverImage: undefined,
+    coverImage: "/projects/web-agustin/cover.png",
     title: {
       es: "Agustín Fabrizio — Arquitectura",
       en: "Agustín Fabrizio — Architecture",
@@ -308,7 +308,7 @@ export const projects: Project[] = [
           es: "Grilla limpia centrada en fotografía arquitectónica, modelado BIM y renders de alta resolución.",
           en: "Clean grid centered on architectural photography, BIM modeling, and high-res renders.",
         },
-        image: undefined,
+        image: "/projects/web-agustin/desktop.png",
       },
       mobile: {
         badge: {
@@ -324,7 +324,7 @@ export const projects: Project[] = [
           es: "Navegación adaptada a dispositivos móviles manteniendo la identidad minimalista del estudio.",
           en: "Mobile-adapted navigation preserving the studio's minimalist visual identity.",
         },
-        image: undefined,
+        image: "/projects/web-agustin/mobile.png",
       },
     },
     nextSlug: "proyecto-personal",
