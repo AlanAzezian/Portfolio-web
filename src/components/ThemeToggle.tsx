@@ -1,24 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Moon } from "lucide-react";
-import { motion } from "framer-motion";
+import { Moon, Sun } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function ThemeToggle() {
+  const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [isDark, setIsDark] = useState(true);
 
-  // When mounted on client, now we can show the UI
   useEffect(() => {
     setMounted(true);
     setIsDark(document.documentElement.classList.contains("dark"));
 
     const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
+      for (const mutation of mutations) {
         if (mutation.attributeName === "class") {
           setIsDark(document.documentElement.classList.contains("dark"));
         }
-      });
+      }
     });
 
     observer.observe(document.documentElement, { attributes: true });
@@ -29,43 +29,37 @@ export default function ThemeToggle() {
     const root = document.documentElement;
     if (root.classList.contains("dark")) {
       root.classList.remove("dark");
-      localStorage.setItem("theme", "light");
+      try {
+        localStorage.setItem("theme", "light");
+      } catch {
+        // Ignore storage errors
+      }
     } else {
       root.classList.add("dark");
-      localStorage.setItem("theme", "dark");
+      try {
+        localStorage.setItem("theme", "dark");
+      } catch {
+        // Ignore storage errors
+      }
     }
   };
 
-  // Prevent hydration mismatch by rendering a placeholder
-  if (!mounted) {
-    return (
-      <div className="w-16 h-8 rounded-full bg-zinc-200 dark:bg-zinc-800 animate-pulse" />
-    );
-  }
-
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className={`relative inline-flex h-8 w-16 px-1 items-center rounded-full transition-all duration-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500 ${
-        isDark ? "bg-[#3b82f6] shadow-[0_0_15px_rgba(59,130,246,0.5)]" : "bg-gray-300 shadow-inner"
-      }`}
-      aria-label="Toggle Dark Mode"
+      aria-label={t.nav.toggleTheme}
+      className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant focus-visible:outline-2 focus-visible:outline-electric-blue transition-colors duration-150 cursor-pointer"
     >
-      <motion.div
-        initial={false}
-        animate={{
-          x: isDark ? 32 : 0,
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 400,
-          damping: 25,
-          mass: 1,
-        }}
-        className="w-6 h-6 rounded-full bg-white flex items-center justify-center shadow-sm"
-      >
-        <Moon className={`w-3.5 h-3.5 ${isDark ? "text-blue-500" : "text-gray-500"}`} />
-      </motion.div>
+      {mounted ? (
+        isDark ? (
+          <Sun className="w-4 h-4" aria-hidden="true" />
+        ) : (
+          <Moon className="w-4 h-4" aria-hidden="true" />
+        )
+      ) : (
+        <Sun className="w-4 h-4 opacity-50" aria-hidden="true" />
+      )}
     </button>
   );
 }

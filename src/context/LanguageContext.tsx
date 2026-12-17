@@ -1,35 +1,47 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { translations, Language } from "@/lib/translations";
+import { translations, type Language } from "@/lib/translations";
+
+type TranslationDictionary = (typeof translations)[Language];
 
 type LanguageContextType = {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: typeof translations.en;
+  t: TranslationDictionary;
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
-  const [mounted, setMounted] = useState(false);
+  const [language, setLanguageState] = useState<Language>("es");
 
   useEffect(() => {
-    const savedLanguage = localStorage.getItem("language") as Language;
-    if (savedLanguage && (savedLanguage === "en" || savedLanguage === "es")) {
-      setLanguageState(savedLanguage);
-    } else {
-      // Auto detect user browser language
-      const browserLang = navigator.language.startsWith("es") ? "es" : "en";
-      setLanguageState(browserLang);
+    try {
+      const savedLanguage = localStorage.getItem("language") as Language | null;
+      if (savedLanguage === "es" || savedLanguage === "en") {
+        setLanguageState(savedLanguage);
+        document.documentElement.lang = savedLanguage;
+      } else {
+        const browserLang: Language = navigator.language.toLowerCase().startsWith("en")
+          ? "en"
+          : "es";
+        setLanguageState(browserLang);
+        document.documentElement.lang = browserLang;
+      }
+    } catch {
+      // Ignore storage errors in restricted environments
     }
-    setMounted(true);
   }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    localStorage.setItem("language", lang);
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem("language", lang);
+    } catch {
+      // Ignore storage errors
+    }
   };
 
   return (

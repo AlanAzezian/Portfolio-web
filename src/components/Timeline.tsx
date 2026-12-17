@@ -1,92 +1,70 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BookOpen, Gamepad2, HeartPulse, PlaySquare } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Timeline() {
   const { t } = useLanguage();
 
-  const timelineEvents = [
-    {
-      title: t.timeline.events.event1.title,
-      organization: t.timeline.events.event1.org,
-      description: t.timeline.events.event1.desc,
-      icon: BookOpen,
-      color: "bg-blue-500",
-      glow: "shadow-[0_0_15px_rgba(59,130,246,0.5)]"
-    },
-    {
-      title: t.timeline.events.event2.title,
-      organization: t.timeline.events.event2.org,
-      description: t.timeline.events.event2.desc,
-      icon: Gamepad2,
-      color: "bg-purple-500",
-      glow: "shadow-[0_0_15px_rgba(168,85,247,0.5)]"
-    },
-    {
-      title: t.timeline.events.event3.title,
-      organization: t.timeline.events.event3.org,
-      description: t.timeline.events.event3.desc,
-      icon: PlaySquare,
-      color: "bg-rose-500",
-      glow: "shadow-[0_0_15px_rgba(244,63,94,0.5)]"
-    },
-    {
-      title: t.timeline.events.event4.title,
-      organization: t.timeline.events.event4.org,
-      description: t.timeline.events.event4.desc,
-      icon: HeartPulse,
-      color: "bg-emerald-500",
-      glow: "shadow-[0_0_15px_rgba(16,185,129,0.5)]"
-    }
-  ];
-
   return (
-    <section id="timeline" className="py-20 border-t border-zinc-200 dark:border-white/10">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.5 }}
-      >
-        <h3 className="text-sm font-mono text-zinc-500 mb-12 uppercase tracking-wider">
-          {t.timeline.title}
-        </h3>
+    <section
+      id="experiencia"
+      className="py-20 border-b border-light-outline dark:border-dark-outline"
+    >
+      <div className="max-w-6xl mx-auto px-6 flex flex-col gap-10">
+        <div className="flex flex-col gap-2">
+          <h2 className="text-[28px] leading-[34px] md:text-[36px] md:leading-[44px] font-semibold tracking-[-0.5px] md:tracking-[-0.7px] text-light-on-surface dark:text-dark-on-surface">
+            {t.experience.title}
+          </h2>
+          <p className="text-[15px] leading-6 text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl">
+            {t.experience.subtitle}
+          </p>
+        </div>
 
-        <div className="relative border-l border-zinc-200 dark:border-white/10 ml-4 md:ml-6 space-y-12">
-          {timelineEvents.map((event, index) => (
+        <div className="flex flex-col gap-6">
+          {t.experience.items.map((item, index) => (
             <motion.div
-              key={event.title}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="relative pl-8 md:pl-12 group"
+              key={item.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.35, delay: index * 0.08, ease: [0.2, 0, 0, 1] }}
+              className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
             >
-              {/* Timeline dot */}
-              <div 
-                className={`absolute w-4 h-4 rounded-full ${event.color} ${event.glow} -left-[8.5px] top-6 border-4 border-zinc-50 dark:border-[#0a0a0a] group-hover:scale-125 transition-transform`} 
-              />
-              
-              <div className="bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 p-6 rounded-2xl hover:bg-zinc-200 dark:hover:bg-white/10 transition-colors">
-                <div className="flex items-center gap-3 mb-2">
-                  <event.icon className="text-zinc-500 dark:text-zinc-400" size={20} />
-                  <h4 className="text-xl font-semibold text-zinc-900 dark:text-zinc-200">
-                    {event.title}
-                  </h4>
-                </div>
-                <div className="text-sm font-medium text-zinc-500 mb-4 font-mono">
-                  {event.organization}
-                </div>
-                <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                  {event.description}
-                </p>
+              <div className="md:col-span-3 pt-1">
+                <span
+                  className={`font-mono text-xs font-medium tabular-nums ${
+                    item.active
+                      ? "text-electric-blue"
+                      : "text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  }`}
+                >
+                  {item.period}
+                </span>
+              </div>
+
+              <div className="md:col-span-9 relative pl-6 border-l border-light-outline dark:border-dark-outline">
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[5.5px] top-2 w-2.5 h-2.5 rounded-full ring-4 ring-light-surface dark:ring-dark-surface ${
+                    item.active
+                      ? "bg-electric-blue"
+                      : "bg-light-outline-variant dark:bg-dark-outline-variant"
+                  }`}
+                />
+                <article className="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-2">
+                  <h3 className="text-xl leading-7 font-semibold tracking-[-0.3px] text-light-on-surface dark:text-dark-on-surface">
+                    {item.title}
+                  </h3>
+                  <p className="text-[15px] leading-6 text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                    {item.description}
+                  </p>
+                </article>
               </div>
             </motion.div>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

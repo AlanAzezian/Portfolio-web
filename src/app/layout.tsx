@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import BackgroundEffects from "@/components/BackgroundEffects";
-import ThemeToggle from "@/components/ThemeToggle";
-import LanguageSelector from "@/components/LanguageSelector";
 import { LanguageProvider } from "@/context/LanguageContext";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,22 +16,30 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Alan Azezian | Programming Student",
-  description: "Portfolio of Alan Azezian, a programming student at UTN General Pacheco passionate about building software.",
+  title: {
+    default: "Alan Azezian — Desarrollador Web Full-Stack",
+    template: "%s · Alan Azezian",
+  },
+  description:
+    "Portfolio de Alan Azezian, Desarrollador Web Full-Stack en Buenos Aires. Aplicaciones web modernas, rápidas y escalables con Next.js, React, TypeScript, C# y SQL Server.",
   metadataBase: new URL("https://alan-azezian.netlify.app"),
   openGraph: {
-    title: "Alan Azezian | Programming Student",
-    description: "Portfolio of Alan Azezian, a programming student at UTN General Pacheco passionate about building software.",
+    title: "Alan Azezian — Desarrollador Web Full-Stack",
+    description:
+      "Construyo aplicaciones web modernas, rápidas y escalables enfocadas en resolver problemas reales. Casos de estudio, stack técnico y contacto.",
     url: "https://alan-azezian.netlify.app/",
-    siteName: "Alan Azezian Portfolio",
-    locale: "en_US",
+    siteName: "Alan Azezian — Portfolio",
+    locale: "es_AR",
     type: "website",
+    // TODO: Agregar una imagen Open Graph real (1200x630) en public/og-image.png y descomentar:
+    // images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Alan Azezian — Desarrollador Web Full-Stack" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alan Azezian | Programming Student",
-    description: "Portfolio of Alan Azezian, a programming student at UTN General Pacheco passionate about building software.",
-  }
+    title: "Alan Azezian — Desarrollador Web Full-Stack",
+    description:
+      "Aplicaciones web modernas, rápidas y escalables enfocadas en resolver problemas reales.",
+  },
 };
 
 export default function RootLayout({
@@ -41,16 +48,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="es" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.documentElement.classList.add('dark')
+                if (localStorage.theme === 'light') {
+                  document.documentElement.classList.remove('dark');
                 } else {
-                  document.documentElement.classList.remove('dark')
+                  document.documentElement.classList.add('dark');
                 }
               } catch (_) {}
             `,
@@ -58,16 +65,14 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-zinc-50 text-zinc-900 dark:bg-[#0a0a0a] dark:text-[#ededed] min-h-screen font-sans animate-fade-in`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface selection:bg-electric-blue/20 selection:text-electric-blue`}
       >
         <LanguageProvider>
-          <BackgroundEffects />
-          <div className="glow-overlay opacity-0 dark:opacity-100 transition-opacity duration-500" />
-          <div className="fixed top-6 right-6 sm:top-8 sm:right-8 z-50 flex items-center gap-3">
-            <LanguageSelector />
-            <ThemeToggle />
+          <div className="min-h-screen flex flex-col relative overflow-x-clip">
+            <Navbar />
+            <div className="flex-1">{children}</div>
+            <Footer />
           </div>
-          {children}
         </LanguageProvider>
       </body>
     </html>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, Mail, SearchCode } from "lucide-react";
+import { ArrowDown, Download, Github, Linkedin } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -9,49 +9,95 @@ export default function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section className="min-h-[80vh] flex flex-col justify-center py-20">
+    <section
+      id="inicio"
+      className="relative pt-20 pb-20 md:pt-28 md:pb-24 border-b border-light-outline dark:border-dark-outline"
+    >
+      {/* Subtle Electric Blue Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-8 -translate-x-1/2 w-full max-w-3xl h-80 opacity-90 dark:opacity-100"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0.04) 45%, rgba(59, 130, 246, 0) 72%)",
+        }}
+      />
+
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="max-w-2xl"
+        transition={{ duration: 0.4, ease: [0.2, 0, 0, 1] }}
+        className="relative max-w-6xl mx-auto px-6 flex flex-col items-start gap-6"
       >
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-blue-400 dark:to-cyan-300 bg-clip-text text-transparent pb-1">
-          Alan Azezian
-        </h1>
-        <h2 className="text-xl sm:text-2xl text-zinc-600 dark:text-zinc-300 mb-8 font-medium">
-          {t.hero.subtitle}
-        </h2>
-        <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-10 leading-relaxed max-w-xl">
+        {/* Availability Pill Badge */}
+        <span
+          role="status"
+          className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline"
+        >
+          <span
+            className="w-2 h-2 rounded-full bg-availability-green animate-pulse shrink-0"
+            aria-hidden="true"
+          />
+          <span className="font-mono text-xs font-medium tracking-[0.2px] text-light-on-surface dark:text-dark-on-surface">
+            {t.hero.statusBadge}
+          </span>
+        </span>
+
+        {/* H1 & Role Subtitle */}
+        <div className="flex flex-col gap-2 max-w-3xl">
+          <h1 className="text-[32px] leading-[38px] md:text-[56px] md:leading-[62px] font-bold tracking-[-0.8px] md:tracking-[-1.4px] text-light-on-surface dark:text-dark-on-surface text-balance">
+            Alan Azezian
+          </h1>
+          <p className="text-2xl leading-8 font-semibold tracking-[-0.4px] text-electric-blue">
+            {t.hero.role}
+          </p>
+        </div>
+
+        {/* Concise Value Proposition */}
+        <p className="text-base leading-[26px] text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xl text-pretty">
           {t.hero.description}
         </p>
 
-        <div className="flex flex-wrap gap-4">
+        {/* Action Row */}
+        <div className="flex flex-wrap items-center gap-3 pt-2">
           <Link
-            href="#projects"
-            className="inline-flex items-center justify-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-7 py-3 rounded-full font-medium hover:bg-zinc-800 dark:hover:bg-zinc-100 hover:-translate-y-1 hover:shadow-lg hover:shadow-zinc-900/20 dark:hover:shadow-white/20 transition-all duration-300"
+            href="#proyectos"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[13px] font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-electric-blue transition-opacity duration-150"
           >
-            <SearchCode size={18} />
-            {t.hero.viewProjects}
+            <span>{t.hero.viewProjects}</span>
+            <ArrowDown className="w-4 h-4" aria-hidden="true" />
           </Link>
-          <Link
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=agazezian@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white px-7 py-3 rounded-full font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:-translate-y-1 hover:shadow-lg hover:shadow-zinc-200 dark:hover:shadow-none transition-all duration-300"
+
+          {/* TODO: Subir tu archivo PDF real a public/cv-alan-azezian.pdf */}
+          <a
+            href="/cv-alan-azezian.pdf"
+            download="CV-Alan-Azezian.pdf"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-[13px] font-medium hover:border-light-outline-variant dark:hover:border-dark-outline-variant hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated focus-visible:outline-2 focus-visible:outline-electric-blue transition-colors duration-150"
           >
-            <Mail size={18} />
-            {t.hero.contact}
-          </Link>
-          <Link
-            href="https://github.com/AlanAzezian"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white px-7 py-3 rounded-full font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:-translate-y-1 hover:shadow-lg hover:shadow-zinc-200 dark:hover:shadow-none transition-all duration-300"
-          >
-            <Github size={18} />
-            {t.hero.github}
-          </Link>
+            <Download className="w-4 h-4" aria-hidden="true" />
+            <span>{t.hero.downloadCv}</span>
+          </a>
+
+          <div className="flex items-center gap-2 pl-1">
+            <a
+              href="https://github.com/AlanAzezian"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.hero.githubAria}
+              className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-150"
+            >
+              <Github className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/alan-azezian"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.hero.linkedinAria}
+              className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-150"
+            >
+              <Linkedin className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </motion.div>
     </section>

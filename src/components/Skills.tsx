@@ -1,59 +1,103 @@
 "use client";
 
 import { motion } from "framer-motion";
-
-import { Code2, Database, Terminal, Layout, FileJson, Braces, BookOpen } from "lucide-react";
+import { Database, Globe, Terminal } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-
-const skills = [
-  { name: "C", icon: Terminal, color: "text-blue-400", bg: "bg-blue-400/10", border: "border-blue-400/20" },
-  { name: "C#", icon: Code2, color: "text-purple-400", bg: "bg-purple-400/10", border: "border-purple-400/20" },
-  { name: "SQL Server", icon: Database, color: "text-red-400", bg: "bg-red-400/10", border: "border-red-400/20" },
-  { name: "Visual Studio", icon: Braces, color: "text-violet-400", bg: "bg-violet-400/10", border: "border-violet-400/20" },
-  { name: "HTML", icon: Layout, color: "text-orange-400", bg: "bg-orange-400/10", border: "border-orange-400/20" },
-  { name: "CSS", icon: BookOpen, color: "text-sky-400", bg: "bg-sky-400/10", border: "border-sky-400/20" },
-  { name: "JavaScript", icon: FileJson, color: "text-yellow-400", bg: "bg-yellow-400/10", border: "border-yellow-400/20" },
-];
 
 export default function Skills() {
   const { t } = useLanguage();
 
+  const categories = [
+    {
+      title: t.stack.categories.frontend,
+      icon: Globe,
+      items: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Tailwind CSS",
+        "HTML5 / CSS3",
+        "Framer Motion",
+        "GSAP",
+      ],
+    },
+    {
+      title: t.stack.categories.backend,
+      icon: Database,
+      items: [
+        "Supabase",
+        "PostgreSQL",
+        "SQL Server",
+        "SQLite",
+        "C# / .NET",
+        "Rust (Axum)",
+        "APIs REST",
+      ],
+    },
+    {
+      title: t.stack.categories.tools,
+      icon: Terminal,
+      items: [
+        "Git & GitHub",
+        "Vercel",
+        "Netlify",
+        "Tauri",
+        "Zod",
+        "Visual Studio / VS Code",
+      ],
+    },
+  ];
+
   return (
-    <section id="skills" className="py-20 border-t border-zinc-200 dark:border-white/10">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.5 }}
-      >
-        <h3 className="text-sm font-mono text-zinc-500 mb-12 uppercase tracking-wider">
-          {t.skills.title}
-        </h3>
-        
-        <div className="flex flex-wrap gap-4">
-          {skills.map((skill, index) => (
-            <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              whileHover={{ scale: 1.05 }}
-              transition={{
-                duration: 0.3,
-                delay: index * 0.05,
-                type: "spring",
-                stiffness: 100,
-              }}
-              className={`flex items-center gap-3 px-6 py-4 bg-zinc-100/80 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-white/10 rounded-2xl text-zinc-700 dark:text-zinc-300 font-medium hover:bg-zinc-200 dark:hover:bg-white/5 transition-all cursor-default select-none shadow-sm`}
+    <section
+      id="stack"
+      className="py-20 border-b border-light-outline dark:border-dark-outline"
+    >
+      <div className="max-w-6xl mx-auto px-6 flex flex-col gap-10">
+        <div className="flex flex-col gap-2">
+          <h2 className="text-[28px] leading-[34px] md:text-[36px] md:leading-[44px] font-semibold tracking-[-0.5px] md:tracking-[-0.7px] text-light-on-surface dark:text-dark-on-surface">
+            {t.stack.title}
+          </h2>
+          <p className="text-[15px] leading-6 text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl">
+            {t.stack.subtitle}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          {categories.map((category, index) => (
+            <motion.article
+              key={category.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.35, delay: index * 0.06, ease: [0.2, 0, 0, 1] }}
+              className="h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-4"
             >
-              <div className={`p-2 rounded-lg ${skill.bg} ${skill.color} ${skill.border} border`}>
-                <skill.icon size={20} />
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl leading-7 font-semibold tracking-[-0.3px] text-light-on-surface dark:text-dark-on-surface">
+                  {category.title}
+                </h3>
+                <category.icon
+                  className="w-5 h-5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  aria-hidden="true"
+                />
               </div>
-              <span className="text-sm md:text-base">{skill.name}</span>
-            </motion.div>
+
+              <div className="flex flex-wrap gap-2">
+                {category.items.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 rounded-lg bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline font-mono text-[11px] font-medium tracking-[0.5px] text-light-on-surface dark:text-dark-on-surface"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </motion.article>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
